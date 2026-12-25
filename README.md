@@ -1,6 +1,5 @@
-# All Three Quit by February
+# Two Stars, Same Hoodie
 
-Two stars: in 2026 I became a saver, a runner, and a morning person, but all three quit by February, leaving me eating instant noodles over the sink.
+Two stars: 2026 cast me as a man with a color-coded planner, then shot the whole film in my kitchen, in yesterday's hoodie, refreshing the same three tabs.
 
-Run `python3 main.py`; it writes the one line above to `/output/entry.txt`
-(or `$OUTPUT_PATH` when set). 149 of 200 characters.
+Run: `python3 main.py` writes the line to `$OUTPUT_PATH` (default `/output/entry.txt`).
