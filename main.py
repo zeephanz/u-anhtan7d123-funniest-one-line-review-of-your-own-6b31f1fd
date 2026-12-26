@@ -1,30 +1,27 @@
 import os
-from pathlib import Path
 
-LINE = "Two stars: 2026 cast me as a man with a color-coded planner, then shot the whole film in my kitchen, in yesterday's hoodie, refreshing the same three tabs."
-MAX_LEN = 200
+LINE = (
+    "He bought a planner in January, lost it by March, and reviewed "
+    "his 2026 in December from screenshots of other people's calendars. ★★☆☆☆"
+)
 
 
-def checked_line(line: str) -> str:
-    """Validate the one-line review and return it unchanged.
-
-    Explicit checks instead of asserts, so validation still runs when
-    Python is invoked with -O (which strips assert statements).
-    """
-    if not line.strip():
-        raise ValueError("review line must not be empty")
-    if "\n" in line or "\r" in line:
-        raise ValueError("review must stay on a single line")
-    if len(line) > MAX_LEN:
-        raise ValueError(f"review is {len(line)} chars, limit is {MAX_LEN}")
+def validate(line: str) -> str:
+    """Gate guard: one non-blank line within the character limit."""
+    assert line.strip(), "line must not be blank"
+    assert line == line.strip(), "line must not pad with whitespace"
+    assert "\n" not in line and "\r" not in line, "line must be a single line"
+    assert 1 <= len(line) <= 200, len(line)
     return line
 
 
-def main():
-    line = checked_line(LINE)
-    out = Path(os.environ.get("OUTPUT_PATH", "/output/entry.txt"))
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(line + "\n", encoding="utf-8")
+def main() -> None:
+    line = validate(LINE)
+    out = os.environ.get("OUTPUT_PATH", "/output/entry.txt")
+    os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
+    with open(out, "w", encoding="utf-8") as f:
+        f.write(line)
+
 
 if __name__ == "__main__":
     main()

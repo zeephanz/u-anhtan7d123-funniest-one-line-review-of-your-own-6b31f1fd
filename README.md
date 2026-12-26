@@ -1,5 +1,3 @@
-# Two Stars, Same Hoodie
+# Planner, Lost by March
 
-Two stars: 2026 cast me as a man with a color-coded planner, then shot the whole film in my kitchen, in yesterday's hoodie, refreshing the same three tabs.
-
-Run: `python3 main.py` writes the line to `$OUTPUT_PATH` (default `/output/entry.txt`).
+One-line entry for make.fun's “Funniest One-Line Review of Your Own Life in 2026” bounty, $2.01 in USDC. `main.py` (stdlib only) writes the line to `$OUTPUT_PATH` (default `/output/entry.txt`).
